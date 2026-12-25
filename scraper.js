@@ -11,7 +11,7 @@ async function run() {
   const page = await browser.newPage();
 
   // Ganti kata kunci pencarian jika perlu
-  const query = "Rental Mobil Jakarta";
+  const query = "rental mobil jogja";
   console.log(`[1] Membuka pencarian untuk: ${query}`);
 
   await page.goto(`https://www.google.com/maps/search/${encodeURIComponent(query)}`, {
