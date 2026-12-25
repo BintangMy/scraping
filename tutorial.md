@@ -13,7 +13,7 @@ Panduan ini ditulis khusus agar **orang yang belum pernah belajar coding pun bis
 
 ## Bagian 1: Persiapan Awal (Cukup Dilakukan 1 Kali Saja)
 
-Kalau komputer kamu baru pertama kali menjalankan alat ini, ikuti 3 langkah berikut:
+Kalau komputer kamu baru pertama kali menjalankan alat ini, ikuti 4 langkah berikut:
 
 ### Langkah 1: Download & Install Node.js
 Node.js adalah program utama agar alat ini bisa berjalan di komputer kamu.
@@ -21,30 +21,33 @@ Node.js adalah program utama agar alat ini bisa berjalan di komputer kamu.
 2. Klik tombol download yang bertuliskan **LTS** *(pilih yang ada tulisan LTS karena paling stabil)*.
 3. Setelah selesai didownload, buka file installernya.
 4. Klik **Next** terus sampai selesai (**Install** → **Finish**). Tidak perlu mengubah pengaturan apa pun.
-5. Jika sudah selesai, tutup dulu semua jendela terminal/CMD jika ada yang terbuka.
 
-### Langkah 2: Buka Terminal di Folder Project Ini
-1. Buka **File Explorer** di Windows, lalu masuk ke folder tempat file `scraper.js` berada.
-2. Klik **kolom alamat folder** di bagian atas (di sebelah ikon pencarian), ketik:
-   ```text
-   cmd
-   ```
-   lalu tekan **Enter**.
-3. Akan muncul jendela hitam (Command Prompt / Terminal).
-4. Untuk memastikan Node.js sudah terpasang, ketik perintah ini lalu tekan **Enter**:
+### Langkah 2: Download & Install Visual Studio Code (VS Code)
+VS Code adalah aplikasi gratis untuk membuka, mengedit kode `scraper.js`, melihat hasil `data_bisnis.json` dengan rapi, sekaligus menjalankan programnya di satu tempat.
+1. Kunjungi situs resmi: **https://code.visualstudio.com**
+2. Klik tombol **Download for Windows** *(atau sesuai sistem operasi kamu)*.
+3. Setelah selesai didownload, buka file installernya.
+4. Pilih **"I accept the agreement"** → klik **Next** terus sampai selesai (**Install** → **Finish**).
+
+### Langkah 3: Buka Folder Project & Terminal di VS Code
+1. Buka aplikasi **Visual Studio Code (VS Code)**.
+2. Klik menu **File** di pojok kiri atas → pilih **Open Folder...** → pilih folder tempat file `scraper.js` berada → klik **Select Folder**.
+   *(Kalau muncul pop-up "Do you trust the authors...", klik **Yes, I trust the authors**).*
+3. Buka Terminal di dalam VS Code: klik menu **Terminal** di bagian atas → pilih **New Terminal** *(akan muncul kolom terminal di bagian bawah layar)*.
+4. Untuk memastikan Node.js sudah terpasang, ketik perintah ini di terminal lalu tekan **Enter**:
    ```text
    node -v
    ```
    Kalau muncul angka versi seperti `v22.x.x` atau `v24.x.x`, artinya Node.js sudah siap!
 
-### Langkah 3: Install Alat Bantu (Library)
-Di jendela hitam yang sama, ketik perintah berikut lalu tekan **Enter**:
+### Langkah 4: Install Alat Bantu (Library)
+Di terminal VS Code yang sama, ketik perintah berikut lalu tekan **Enter**:
 ```text
 npm install
 ```
 Tunggu beberapa menit sampai proses selesai dan kursor bisa diketik lagi. *(Proses ini butuh internet karena akan otomatis mendownload browser Chrome khusus untuk scraping).*
 
-> Jika folder `node_modules` sudah ada di dalam folder project ini, kamu boleh melewati Langkah 3.
+> Jika folder `node_modules` sudah ada di dalam folder project ini, kamu boleh melewati Langkah 4.
 
 ---
 
@@ -52,25 +55,24 @@ Tunggu beberapa menit sampai proses selesai dan kursor bisa diketik lagi. *(Pros
 
 Setiap kali ingin mengambil data baru dari Google Maps:
 
-1. Buka jendela hitam (CMD) di folder project ini (sama seperti Langkah 2 di atas).
-2. Ketik perintah berikut lalu tekan **Enter**:
+1. Pastikan folder project sudah terbuka di **VS Code**, lalu buka terminal (**Terminal** → **New Terminal**).
+2. Ketik perintah berikut di terminal lalu tekan **Enter**:
    ```text
    node scraper.js
    ```
 3. Jendela browser **Chrome akan terbuka sendiri** dan bergerak otomatis mencari data di Google Maps.
    - **Jangan ditutup** jendela Chrome-nya, biarkan saja bekerja.
-   - Kamu bisa melihat progresnya berjalan di jendela hitam (misal `[1/36]`, `[2/36]`, dst).
-   - *(Jika ingin menghentikan paksa di tengah jalan, klik jendela hitam lalu tekan tombol `Ctrl + C` di keyboard).*
+   - Kamu bisa melihat progresnya berjalan di terminal VS Code (misal `[1/36]`, `[2/36]`, dst).
+   - *(Jika ingin menghentikan paksa di tengah jalan, klik area terminal lalu tekan tombol `Ctrl + C` di keyboard).*
 4. Jika sudah selesai, akan muncul tulisan:
    `Berhasil! Data terbaru telah diperbarui dan disimpan di data_bisnis.json...`
    dan jendela Chrome akan menutup sendiri.
 
 ### Cara Melihat Hasilnya
-1. Di dalam folder project, cari file bernama **`data_bisnis.json`**.
-2. Klik kanan file tersebut → pilih **Open with** → pilih **Notepad** (atau **VS Code** jika punya).
-3. Di dalamnya kamu akan melihat daftar bisnis yang berhasil diambil:
+1. Di panel kiri VS Code, klik file bernama **`data_bisnis.json`**.
+2. Di dalamnya kamu akan melihat daftar bisnis yang berhasil diambil:
    - `nama_bisnis` : Nama usaha
-   - `nomor_telp` : Link langsung chat WhatsApp (tinggal copy-paste ke browser)
+   - `nomor_telp` : Link langsung chat WhatsApp (tinggal klik / copy-paste ke browser)
    - `rating` : Nilai bintang dari Google Maps
    - `link` : Link halaman Google Maps bisnis tersebut
    - `messages` : Teks pesan penawaran yang siap dikirim
@@ -81,9 +83,10 @@ Setiap kali ingin mengambil data baru dari Google Maps:
 
 ## Bagian 3: Cara Mengubah Pengaturan (Kata Kunci, Bintang, Pesan, dll)
 
-Untuk mengubah pengaturan, buka file **`scraper.js`** dengan cara:
-- Klik kanan `scraper.js` → pilih **Open with** → **Notepad** atau **VS Code**.
-- Setelah selesai mengedit, **jangan lupa simpan** dengan menekan **`Ctrl + S`** di keyboard sebelum menjalankan `node scraper.js` lagi.
+Untuk mengubah pengaturan:
+1. Di panel kiri **VS Code**, klik file **`scraper.js`**.
+2. Di sebelah kiri kode ada **nomor baris** (1, 2, 3, dst) supaya kamu gampang mencari baris yang mau diubah.
+3. Setelah selesai mengedit, **jangan lupa simpan** dengan menekan **`Ctrl + S`** di keyboard sebelum menjalankan `node scraper.js` lagi.
 
 Berikut bagian-bagian yang bisa kamu ubah:
 
@@ -201,8 +204,8 @@ fs.writeFileSync('hasil_rental_mobil.json', JSON.stringify(results, null, 2));
 ## Bagian 4: Kalau Ada Masalah (Tanya Jawab Singkat)
 
 **1. Muncul tulisan `'node' is not recognized as an internal or external command`**
-- Artinya Node.js belum terinstall, atau jendela hitam (CMD) dibuka sebelum install Node.js selesai.
-- **Solusi:** Install Node.js (Bagian 1 Langkah 1), lalu tutup CMD dan buka lagi CMD yang baru.
+- Artinya Node.js belum terinstall, atau VS Code dibuka sebelum install Node.js selesai.
+- **Solusi:** Install Node.js (Bagian 1 Langkah 1), lalu tutup VS Code sepenuhnya dan buka lagi.
 
 **2. Semua bisnis tulisannya `Diabaikan (Filter)` dan angka ulasannya `0`**
 - Artinya Google Maps sedang dalam mode tampilan terbatas (karena belum login akun Google), sehingga jumlah ulasan tidak terbaca.
@@ -210,11 +213,11 @@ fs.writeFileSync('hasil_rental_mobil.json', JSON.stringify(results, null, 2));
 
 **3. Muncul tulisan `Cannot find module 'puppeteer'`**
 - Artinya alat bantu belum terinstall.
-- **Solusi:** Jalankan perintah `npm install` di CMD, tunggu sampai selesai, lalu jalankan `node scraper.js` lagi.
+- **Solusi:** Jalankan perintah `npm install` di terminal VS Code, tunggu sampai selesai, lalu jalankan `node scraper.js` lagi.
 
 **4. Banyak tulisan `Terlewat / Error Rendering` atau `Gagal memproses`**
 - Biasanya karena koneksi internet sedang lambat sehingga halaman Google Maps belum selesai terbuka.
 - **Solusi:** Buka `scraper.js` baris 73, ubah angka `1500` menjadi `3000` (memberi waktu tunggu lebih lama 3 detik per toko), lalu simpan (`Ctrl + S`).
 
 **5. Gimana cara berhenti kalau prosesnya kelamaan?**
-- Klik jendela hitam (CMD), lalu tekan **`Ctrl + C`** di keyboard.
+- Klik area terminal di bagian bawah VS Code, lalu tekan **`Ctrl + C`** di keyboard.
